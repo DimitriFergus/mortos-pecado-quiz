@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz — Mortos para o Pecado | PR. Joaquim Nascimento</title>
+  <title>Quiz | Mortos para o Pecado | PR. Joaquim Nascimento</title>
   <meta name="description" content="Descubra onde você realmente está na sua caminhada com Cristo. Responda 8 perguntas em menos de 2 minutos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,10 +12,37 @@
 </head>
 <body>
 
+  <!-- TELA DE CARREGAMENTO -->
+  <div class="loader" id="loader" aria-label="Carregando..." role="status">
+    <div class="loader__inner">
+      <div class="loader__cross" aria-hidden="true">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e8c87a"/>
+              <stop offset="100%" stop-color="#9a7830"/>
+            </linearGradient>
+            <filter id="glow-l" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <line x1="36" y1="6"  x2="36" y2="66" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" filter="url(#glow-l)"/>
+          <line x1="12" y1="24" x2="60" y2="24" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" filter="url(#glow-l)"/>
+        </svg>
+      </div>
+      <h2 class="loader__title">Mortos para o Pecado</h2>
+      <p class="loader__text">Preparando sua avaliação...</p>
+      <div class="loader__bar-wrap" aria-hidden="true">
+        <div class="loader__bar-fill" id="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="bg-glow bg-glow--top"    aria-hidden="true"></div>
   <div class="bg-glow bg-glow--bottom" aria-hidden="true"></div>
 
-  <!-- ── BARRA DE PROGRESSO ── -->
+  <!-- BARRA DE PROGRESSO -->
   <header class="progress" id="progress" hidden>
     <div class="progress__inner">
       <div class="progress__row">
@@ -35,9 +62,7 @@
 
   <main class="stage">
 
-    <!-- ══════════════════════════
-         1. INTRO
-         ══════════════════════════ -->
+    <!-- 1. INTRO -->
     <section class="intro" id="intro" aria-label="Introdução">
       <div class="intro__inner">
 
@@ -80,21 +105,16 @@
       </div>
     </section>
 
-    <!-- ══════════════════════════
-         2. QUIZ
-         ══════════════════════════ -->
+    <!-- 2. QUIZ -->
     <section class="quiz" id="quiz" aria-label="Perguntas" hidden>
       <article class="question-card" id="question-card">
         <p class="question-card__tag"   id="question-tag"></p>
         <h2 class="question-card__title" id="question-title"></h2>
         <ul class="options" id="options" role="radiogroup"></ul>
-        <!-- Sem botão "Próxima" — avanço automático ao clicar na opção -->
       </article>
     </section>
 
-    <!-- ══════════════════════════
-         3. RESULTADO PERSONALIZADO
-         ══════════════════════════ -->
+    <!-- 3. RESULTADO PERSONALIZADO -->
     <section class="result" id="result" aria-label="Seu resultado" hidden>
       <div class="result__inner">
         <p class="result__eyebrow r-anim r-anim-1">Seu Diagnóstico</p>
@@ -113,9 +133,7 @@
       </div>
     </section>
 
-    <!-- ══════════════════════════
-         4. VSL DO PASTOR
-         ══════════════════════════ -->
+    <!-- 4. VSL DO PASTOR -->
     <section class="vsl-section" id="vsl-section" aria-label="Mensagem do Pastor" hidden>
       <div class="vsl-section__header v-anim v-anim-1">
         <p class="vsl-eyebrow">Antes de continuar</p>
@@ -123,11 +141,10 @@
           PR. Joaquim Nascimento tem<br class="br-desktop">
           uma mensagem especial para você
         </h2>
-        <p class="vsl-subtitle">Assista com atenção — o que ele vai dizer muda tudo.</p>
+        <p class="vsl-subtitle">Assista com atenção: o que ele vai dizer muda tudo.</p>
       </div>
 
       <div class="vsl-player-wrap v-anim v-anim-2">
-        <!-- Poster (exibido antes do play) -->
         <div class="vsl-poster" id="vsl-poster">
           <img src="assets/capa-livro.png" alt="Mortos para o Pecado" class="vsl-poster__img">
           <div class="vsl-poster__overlay" aria-hidden="true"></div>
@@ -141,7 +158,6 @@
           </button>
         </div>
 
-        <!-- Iframe do YouTube (carregado ao clicar) -->
         <iframe
           id="vsl-iframe"
           src=""
@@ -153,28 +169,24 @@
         ></iframe>
       </div>
 
-      <!-- CTA pós-VSL (aparece ao terminar o vídeo ou após timer) -->
       <div class="vsl-post-cta" id="vsl-post-cta" hidden>
         <p class="vsl-post-cta__text">
           A verdade que você acabou de ouvir está detalhada no livro.<br>
           Escolha agora como você quer recebê-la.
         </p>
         <button class="btn btn--gold btn--xl" id="ver-livros-btn" type="button">
-          Quero transformar minha vida →
+          Quero transformar minha vida
         </button>
       </div>
 
-      <!-- Link de pular (aparece após 40s) -->
       <div class="vsl-skip" id="vsl-skip" hidden>
         <button class="btn btn--ghost btn--sm" id="skip-btn" type="button">
-          Pular e ir para a oferta →
+          Pular e ir para a oferta
         </button>
       </div>
     </section>
 
-    <!-- ══════════════════════════
-         5. PRODUTOS / COMPRA
-         ══════════════════════════ -->
+    <!-- 5. PRODUTOS / COMPRA -->
     <section class="products-section" id="products-section" aria-label="Adquirir o livro" hidden>
 
       <header class="products-section__header p-anim p-anim-1">
@@ -206,13 +218,13 @@
             <p class="product__price-alt">ou R$ 67,00 à vista</p>
           </div>
           <a class="btn btn--outline" href="COLE_LINK_FISICO_AQUI" target="_blank" rel="noopener">
-            Quero o Livro Físico →
+            Quero o Livro Físico
           </a>
         </article>
 
         <!-- E-book Digital (destaque) -->
         <article class="product product--featured">
-          <span class="product__ribbon">⚡ Mais Vendido</span>
+          <span class="product__ribbon">Mais Vendido</span>
           <span class="product__type product__type--gold">Livro Digital</span>
           <figure class="product__cover">
             <img src="assets/capa-livro.png" alt="E-book Mortos para o Pecado" loading="lazy">
@@ -230,14 +242,14 @@
             <p class="product__price-alt">ou R$ 47,00 à vista</p>
           </div>
           <a class="btn btn--gold btn--xl" href="COLE_LINK_EBOOK_AQUI" target="_blank" rel="noopener">
-            Quero o E-book Agora →
+            Quero o E-book Agora
           </a>
         </article>
 
       </div>
 
       <p class="products-guarantee p-anim p-anim-3">
-        🔒 Compra 100% segura · Pagamento com criptografia SSL
+        Compra 100% segura · Pagamento com criptografia SSL
       </p>
       <p class="p-anim p-anim-3" style="text-align:center;margin-top:16px;">
         <button class="btn btn--ghost btn--sm" id="restart-btn-products" type="button">
@@ -249,7 +261,6 @@
 
   </main>
 
-  <!-- YouTube IFrame API (carregado dinamicamente pelo JS) -->
   <script src="javascript.js"></script>
 </body>
 </html>
