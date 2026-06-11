@@ -500,75 +500,94 @@ img {
   color: var(--bg);
 }
 
-/* Botão próxima pergunta */
-.btn--next {
-  width: 100%;
-  margin-top: 20px;
-  opacity: 0;
-  animation: fadeIn 0.45s var(--ease) forwards;
-}
-
 @keyframes fadeIn {
   to { opacity: 1; }
 }
 
 /* ------------------------------------------
-   RESULTADO
+   RESULTADO PERSONALIZADO
    ------------------------------------------ */
 .result {
   padding-top: 36px;
   text-align: center;
 }
 
-.result__header {
-  max-width: 640px;
-  margin: 0 auto 48px;
+.result__inner {
+  max-width: 660px;
+  margin: 0 auto;
 }
 
 .result__eyebrow {
+  display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 16px;
   border: 1px solid var(--gold-border);
-  display: inline-block;
   padding: 5px 16px;
   border-radius: 99px;
+  margin-bottom: 20px;
 }
 
 .result__title {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 800;
-  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
   line-height: 1.22;
   background: linear-gradient(120deg, var(--gold-light) 5%, var(--gold) 55%, var(--gold-dark) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
-.result__subtitle {
-  font-size: clamp(0.97rem, 2.5vw, 1.12rem);
+.result__body {
+  font-size: clamp(0.96rem, 2.5vw, 1.08rem);
   color: var(--text-muted);
-  line-height: 1.7;
-  margin-bottom: 24px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  border-left: 3px solid var(--gold);
 }
 
 .result__divider {
   width: 60px;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  margin: 0 auto 24px;
+  margin: 0 auto 30px;
 }
 
-.result__cta-text {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-size: clamp(1rem, 2.5vw, 1.12rem);
-  color: var(--white-warm);
+/* Botão "Saiba mais" — grande e chamativo */
+.btn--saiba {
+  width: 100%;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  padding: 20px 28px;
+  min-height: 64px;
+  border-radius: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 40px rgba(201,168,72,0.4), 0 0 0 1px rgba(201,168,72,0.3);
+}
+
+.btn--saiba:hover {
+  box-shadow: 0 14px 56px rgba(201,168,72,0.6), 0 0 0 1px rgba(201,168,72,0.5);
+}
+
+/* Botão pequeno */
+.btn--sm {
+  font-size: 0.85rem;
+  padding: 11px 22px;
+  min-height: 40px;
+}
+
+.result__restart {
+  margin-top: 0;
 }
 
 /* Animações de entrada do resultado */
@@ -579,11 +598,265 @@ img {
 }
 
 .result.is-visible .r-anim-1 { animation-delay: 0.1s; }
-.result.is-visible .r-anim-2 { animation-delay: 0.25s; }
-.result.is-visible .r-anim-3 { animation-delay: 0.4s; }
-.result.is-visible .r-anim-4 { animation-delay: 0.55s; }
-.result.is-visible .r-anim-5 { animation-delay: 0.7s; }
-.result.is-visible .r-anim-6 { animation-delay: 0.9s; }
+.result.is-visible .r-anim-2 { animation-delay: 0.28s; }
+.result.is-visible .r-anim-3 { animation-delay: 0.46s; }
+.result.is-visible .r-anim-4 { animation-delay: 0.64s; }
+
+/* br visível só no mobile */
+.br-mobile { display: none; }
+
+@media (max-width: 520px) {
+  .br-mobile { display: block; }
+  .btn--saiba { font-size: 0.92rem; padding: 18px 20px; }
+}
+
+/* ------------------------------------------
+   VSL — SEÇÃO DA MENSAGEM DO PASTOR
+   ------------------------------------------ */
+.vsl-section {
+  padding-top: 36px;
+  text-align: center;
+}
+
+.vsl-section__header {
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.vsl-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  padding: 5px 16px;
+  border-radius: 99px;
+  margin-bottom: 18px;
+}
+
+.vsl-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+  line-height: 1.25;
+  color: var(--white-warm);
+  margin-bottom: 12px;
+}
+
+.vsl-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Player */
+.vsl-player-wrap {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow:
+    0 24px 80px rgba(0,0,0,0.6),
+    0 0 0 1px var(--gold-border);
+  position: relative;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+
+/* Poster com play */
+.vsl-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.vsl-poster__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.45);
+  transition: filter 0.3s ease;
+}
+
+.vsl-poster:hover .vsl-poster__img {
+  filter: brightness(0.35);
+}
+
+.vsl-poster__overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201,168,72,0.1) 0%, transparent 65%);
+}
+
+/* Botão play */
+.vsl-play-btn {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease);
+}
+
+.vsl-play-btn svg {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 0 22px rgba(201,168,72,0.55));
+  transition: filter 0.3s ease, transform 0.3s var(--ease);
+}
+
+.vsl-play-btn__label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.vsl-play-btn__ring {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid rgba(201,168,72,0.4);
+  animation: ring-pulse 2s ease-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.vsl-poster:hover .vsl-play-btn {
+  transform: scale(1.08);
+}
+
+.vsl-poster:hover .vsl-play-btn svg {
+  filter: drop-shadow(0 0 36px rgba(201,168,72,0.85));
+}
+
+/* Iframe do YouTube */
+#vsl-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 1;
+}
+
+/* CTA pós-vídeo */
+.vsl-post-cta {
+  max-width: 560px;
+  margin: 0 auto 24px;
+  background: var(--card-bg);
+  border: 1px solid rgba(201,168,72,0.4);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px;
+  animation: fadeUp 0.7s var(--ease) forwards;
+}
+
+.vsl-post-cta__text {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+/* Botão skip */
+.vsl-skip {
+  margin-top: 8px;
+  text-align: center;
+  animation: fadeIn 0.5s var(--ease) forwards;
+}
+
+/* Animações VSL */
+.vsl-section.is-visible .v-anim {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeUp 0.7s var(--ease) forwards;
+}
+
+.vsl-section.is-visible .v-anim-1 { animation-delay: 0.1s; }
+.vsl-section.is-visible .v-anim-2 { animation-delay: 0.28s; }
+
+/* ------------------------------------------
+   SEÇÃO DE PRODUTOS (após VSL)
+   ------------------------------------------ */
+.products-section {
+  padding-top: 36px;
+  text-align: center;
+}
+
+.products-section__header {
+  max-width: 600px;
+  margin: 0 auto 44px;
+}
+
+.prod-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-border);
+  padding: 5px 16px;
+  border-radius: 99px;
+  margin-bottom: 18px;
+}
+
+.prod-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.2;
+  color: var(--white-warm);
+  margin-bottom: 12px;
+}
+
+.prod-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.products-guarantee {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* Animações produtos */
+.products-section.is-visible .p-anim {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeUp 0.7s var(--ease) forwards;
+}
+
+.products-section.is-visible .p-anim-1 { animation-delay: 0.1s; }
+.products-section.is-visible .p-anim-2 { animation-delay: 0.3s; }
+.products-section.is-visible .p-anim-3 { animation-delay: 0.5s; }
+
+/* Mobile VSL */
+@media (max-width: 600px) {
+  .vsl-title { font-size: 1.4rem; }
+  .vsl-play-btn svg { width: 64px; height: 64px; }
+  .vsl-play-btn__ring { width: 64px; height: 64px; }
+  .vsl-post-cta { padding: 22px 18px; }
+}
 
 /* ------------------------------------------
    CARDS DE PRODUTO

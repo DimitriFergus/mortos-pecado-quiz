@@ -4,10 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quiz — Mortos para o Pecado | PR. Joaquim Nascimento</title>
-  <meta name="description" content="Descubra onde você realmente está na sua caminhada com Cristo. Responda 8 perguntas honestas em menos de 2 minutos.">
-  <meta property="og:title" content="Quiz — Mortos para o Pecado">
-  <meta property="og:description" content="Descubra onde você realmente está na sua caminhada com Cristo.">
-  <meta property="og:image" content="assets/capa-livro.png">
+  <meta name="description" content="Descubra onde você realmente está na sua caminhada com Cristo. Responda 8 perguntas em menos de 2 minutos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,17 +12,22 @@
 </head>
 <body>
 
-  <div class="bg-glow bg-glow--top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--top"    aria-hidden="true"></div>
   <div class="bg-glow bg-glow--bottom" aria-hidden="true"></div>
 
-  <!-- Barra de progresso (aparece só durante o quiz) -->
+  <!-- ── BARRA DE PROGRESSO ── -->
   <header class="progress" id="progress" hidden>
     <div class="progress__inner">
       <div class="progress__row">
         <p class="progress__label" id="progress-text">Pergunta 1 de 8</p>
-        <p class="progress__pct" id="progress-pct">13%</p>
+        <p class="progress__pct"   id="progress-pct">13%</p>
       </div>
-      <div class="progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1" id="progress-track">
+      <div class="progress__track"
+           role="progressbar"
+           aria-valuemin="0"
+           aria-valuemax="8"
+           aria-valuenow="1"
+           id="progress-track">
         <div class="progress__fill" id="progress-fill"></div>
       </div>
     </div>
@@ -33,44 +35,44 @@
 
   <main class="stage">
 
-    <!-- ============================
-         TELA DE INTRO
-         ============================ -->
+    <!-- ══════════════════════════
+         1. INTRO
+         ══════════════════════════ -->
     <section class="intro" id="intro" aria-label="Introdução">
       <div class="intro__inner">
 
-        <!-- Ícone de cruz decorativo -->
         <div class="intro__icon anim anim-1" aria-hidden="true">
           <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="cross-grad" x1="0" y1="0" x2="1" y2="1">
+              <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#e8c87a"/>
                 <stop offset="100%" stop-color="#9a7830"/>
               </linearGradient>
-              <filter id="cross-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3" result="b"/>
+              <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="3.5" result="b"/>
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
             </defs>
-            <line x1="36" y1="6" x2="36" y2="66" stroke="url(#cross-grad)" stroke-width="5" stroke-linecap="round" filter="url(#cross-glow)"/>
-            <line x1="12" y1="24" x2="60" y2="24" stroke="url(#cross-grad)" stroke-width="5" stroke-linecap="round" filter="url(#cross-glow)"/>
+            <line x1="36" y1="6"  x2="36" y2="66" stroke="url(#cg)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+            <line x1="12" y1="24" x2="60" y2="24" stroke="url(#cg)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
           </svg>
         </div>
 
         <p class="intro__eyebrow anim anim-1">Avaliação Espiritual Gratuita</p>
-        <h1 class="intro__title anim anim-2">Mortos para o Pecado</h1>
+        <h1 class="intro__title   anim anim-2">Mortos para o Pecado</h1>
         <div class="intro__divider anim anim-2" aria-hidden="true"></div>
         <h2 class="intro__subtitle anim anim-3">
-          Descubra onde você realmente está<br class="br-desktop"> na sua caminhada com Cristo
+          Descubra onde você realmente está<br class="br-desktop">
+          na sua caminhada com Cristo
         </h2>
         <p class="intro__text anim anim-4">
-          Responda <strong>8 perguntas</strong> honestas.<br>Leva menos de <strong>2 minutos</strong>.
+          Responda <strong>8 perguntas</strong> honestas.<br>
+          Leva menos de <strong>2 minutos</strong>.
         </p>
 
         <button class="btn btn--gold btn--xl anim anim-5" id="start-btn" type="button">
           Iniciar Avaliação
         </button>
-
         <p class="intro__author anim anim-5">
           Baseado no livro de <strong>PR. Joaquim Nascimento</strong>
         </p>
@@ -78,36 +80,112 @@
       </div>
     </section>
 
-    <!-- ============================
-         TELA DO QUIZ
-         ============================ -->
+    <!-- ══════════════════════════
+         2. QUIZ
+         ══════════════════════════ -->
     <section class="quiz" id="quiz" aria-label="Perguntas" hidden>
       <article class="question-card" id="question-card">
-        <p class="question-card__tag" id="question-tag"></p>
+        <p class="question-card__tag"   id="question-tag"></p>
         <h2 class="question-card__title" id="question-title"></h2>
         <ul class="options" id="options" role="radiogroup"></ul>
-        <button class="btn btn--gold btn--next" id="next-btn" type="button" hidden>
-          Próxima Pergunta
-        </button>
+        <!-- Sem botão "Próxima" — avanço automático ao clicar na opção -->
       </article>
     </section>
 
-    <!-- ============================
-         TELA DE RESULTADO
-         ============================ -->
+    <!-- ══════════════════════════
+         3. RESULTADO PERSONALIZADO
+         ══════════════════════════ -->
     <section class="result" id="result" aria-label="Seu resultado" hidden>
-
-      <header class="result__header">
+      <div class="result__inner">
         <p class="result__eyebrow r-anim r-anim-1">Seu Diagnóstico</p>
-        <h2 class="result__title r-anim r-anim-2" id="result-title"></h2>
-        <p class="result__subtitle r-anim r-anim-3" id="result-subtitle"></p>
+        <h2 class="result__title   r-anim r-anim-2" id="result-title"></h2>
+        <p class="result__body    r-anim r-anim-3" id="result-body"></p>
         <div class="result__divider r-anim r-anim-3" aria-hidden="true"></div>
-        <p class="result__cta-text r-anim r-anim-4">
-          A resposta está no livro. Escolha como você quer recebê-la:
+        <button class="btn btn--gold btn--saiba r-anim r-anim-4" id="saiba-mais-btn" type="button">
+          Saiba mais como sair deste pecado<br class="br-mobile">
+          e ser influenciado pela fé de Deus
+        </button>
+        <p class="result__restart r-anim r-anim-4">
+          <button class="btn btn--ghost btn--sm" id="restart-btn-result" type="button">
+            Refazer o Quiz
+          </button>
+        </p>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════
+         4. VSL DO PASTOR
+         ══════════════════════════ -->
+    <section class="vsl-section" id="vsl-section" aria-label="Mensagem do Pastor" hidden>
+      <div class="vsl-section__header v-anim v-anim-1">
+        <p class="vsl-eyebrow">Antes de continuar</p>
+        <h2 class="vsl-title">
+          PR. Joaquim Nascimento tem<br class="br-desktop">
+          uma mensagem especial para você
+        </h2>
+        <p class="vsl-subtitle">Assista com atenção — o que ele vai dizer muda tudo.</p>
+      </div>
+
+      <div class="vsl-player-wrap v-anim v-anim-2">
+        <!-- Poster (exibido antes do play) -->
+        <div class="vsl-poster" id="vsl-poster">
+          <img src="assets/capa-livro.png" alt="Mortos para o Pecado" class="vsl-poster__img">
+          <div class="vsl-poster__overlay" aria-hidden="true"></div>
+          <button class="vsl-play-btn" id="vsl-play-btn" aria-label="Assistir mensagem do Pastor">
+            <span class="vsl-play-btn__ring" aria-hidden="true"></span>
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="40" cy="40" r="38" stroke="#c9a848" stroke-width="1.5"/>
+              <polygon points="30,20 64,40 30,60" fill="#c9a848"/>
+            </svg>
+            <span class="vsl-play-btn__label">Assistir Mensagem</span>
+          </button>
+        </div>
+
+        <!-- Iframe do YouTube (carregado ao clicar) -->
+        <iframe
+          id="vsl-iframe"
+          src=""
+          data-src="https://www.youtube.com/embed/VIDEO_ID_AQUI?autoplay=1&rel=0&modestbranding=1&enablejsapi=1"
+          frameborder="0"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          title="Mensagem do Pastor Joaquim Nascimento"
+        ></iframe>
+      </div>
+
+      <!-- CTA pós-VSL (aparece ao terminar o vídeo ou após timer) -->
+      <div class="vsl-post-cta" id="vsl-post-cta" hidden>
+        <p class="vsl-post-cta__text">
+          A verdade que você acabou de ouvir está detalhada no livro.<br>
+          Escolha agora como você quer recebê-la.
+        </p>
+        <button class="btn btn--gold btn--xl" id="ver-livros-btn" type="button">
+          Quero transformar minha vida →
+        </button>
+      </div>
+
+      <!-- Link de pular (aparece após 40s) -->
+      <div class="vsl-skip" id="vsl-skip" hidden>
+        <button class="btn btn--ghost btn--sm" id="skip-btn" type="button">
+          Pular e ir para a oferta →
+        </button>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════
+         5. PRODUTOS / COMPRA
+         ══════════════════════════ -->
+    <section class="products-section" id="products-section" aria-label="Adquirir o livro" hidden>
+
+      <header class="products-section__header p-anim p-anim-1">
+        <p class="prod-eyebrow">Escolha sua versão</p>
+        <h2 class="prod-title">Garanta seu exemplar agora</h2>
+        <p class="prod-subtitle">
+          Comece a viver na identidade que Cristo<br class="br-desktop"> já depositou em você.
         </p>
       </header>
 
-      <div class="products r-anim r-anim-5">
+      <div class="products p-anim p-anim-2">
 
         <!-- Versão Física -->
         <article class="product">
@@ -158,17 +236,20 @@
 
       </div>
 
-      <p class="result__guarantee r-anim r-anim-6">
+      <p class="products-guarantee p-anim p-anim-3">
         🔒 Compra 100% segura · Pagamento com criptografia SSL
       </p>
-      <button class="btn btn--ghost r-anim r-anim-6" id="restart-btn" type="button">
-        Refazer o Quiz
-      </button>
+      <p class="p-anim p-anim-3" style="text-align:center;margin-top:16px;">
+        <button class="btn btn--ghost btn--sm" id="restart-btn-products" type="button">
+          Refazer o Quiz
+        </button>
+      </p>
 
     </section>
 
   </main>
 
+  <!-- YouTube IFrame API (carregado dinamicamente pelo JS) -->
   <script src="javascript.js"></script>
 </body>
 </html>

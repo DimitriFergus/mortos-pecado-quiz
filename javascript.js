@@ -1,6 +1,9 @@
 (function () {
   'use strict';
 
+  /* ─────────────────────────────────────────
+     DADOS DAS PERGUNTAS
+     ───────────────────────────────────────── */
   var QUESTIONS = [
     {
       tag: 'Identidade',
@@ -84,162 +87,311 @@
     }
   ];
 
+  /* ─────────────────────────────────────────
+     RESULTADOS PERSONALIZADOS
+     Score: soma das perguntas 3–7 (índices 2–6), cada resposta vale 1–4
+     Total possível: 5–20
+     ───────────────────────────────────────── */
   var RESULTS = [
     {
-      max: 10,
-      title: 'Você está no caminho certo — mas há profundezas em Cristo que ainda esperam por você.',
-      subtitle: 'Este livro vai afinar o que você já sabe e levar sua identidade em Cristo a um nível que poucos cristãos alcançam.'
+      maxScore: 10,
+      title: 'Você está no caminho — mas a liberdade completa ainda espera por você',
+      body: 'As suas respostas mostram alguém que já tem uma caminhada com Cristo. Você conhece a graça, você sabe que é salvo. Mas ainda há momentos em que a dúvida sussurra — em que a culpa aparece mesmo depois do perdão, em que você se pergunta se deveria "ser mais" ou "fazer mais". Isso não é falta de fé. É falta de uma revelação específica: a de quem você realmente se tornou em Cristo — não o que você faz, mas o que você é. Quando essa verdade se instala, a caminhada deixa de ser um esforço e se torna uma manifestação do que já existe dentro de você.'
     },
     {
-      max: 16,
-      title: 'Você sente que algo não está completamente certo. E tem razão.',
-      subtitle: 'Existe uma verdade bíblica que vai preencher essa lacuna — e ela muda tudo a partir do momento em que você a recebe.'
+      maxScore: 16,
+      title: 'Você está travando uma batalha que Cristo já venceu por você',
+      body: 'As suas respostas revelam alguém que genuinamente ama a Deus, mas que carrega um peso que não era para ser seu. Você conhece o ciclo: a queda, a culpa, o perdão, o recomeço — e a repetição. Já se sentiu indigno. Já olhou para dentro e viu uma guerra. Mas aqui está a verdade que pode mudar tudo: o que você chama de "batalha interior constante" pode ser simplesmente uma mente que ainda não foi renovada com a revelação correta de quem você é. Você não está perdendo uma luta — você está lutando por algo que Cristo já conquistou e já depositou dentro de você no dia em que você nasceu de novo.'
     },
     {
-      max: 20,
-      title: 'Você carrega um peso que Cristo já tirou de você.',
-      subtitle: 'Você não deveria estar vivendo assim. A liberdade não está longe — está a uma verdade de distância. Este livro é para você.'
+      maxScore: 20,
+      title: 'Você carrega hoje um peso que Cristo já removeu de você em Romanos 6',
+      body: 'As suas respostas mostram com clareza: você vive sob uma condenação que o Evangelho genuíno não coloca sobre nenhum filho de Deus. O ciclo de culpa é constante. A sensação de indignidade é quase diária. Você talvez acredite que isso é "normal da vida cristã" — que todo crente sincero vive assim. Não é verdade. O que você está descrevendo é alguém que ainda não recebeu a plena revelação de Romanos 6: que o velho homem foi crucificado com Cristo, que você morreu para o pecado, que você não é mais quem era antes do novo nascimento. Isso não é fraqueza sua — é uma lacuna de revelação. E ela tem solução concreta.'
     }
   ];
 
-  var LETTERS = ['A', 'B', 'C', 'D'];
-  var SLIDE_MS = 450;
+  /* ─────────────────────────────────────────
+     REFERÊNCIAS DO DOM
+     ───────────────────────────────────────── */
+  var elIntro       = document.getElementById('intro');
+  var elQuiz        = document.getElementById('quiz');
+  var elResult      = document.getElementById('result');
+  var elVsl         = document.getElementById('vsl-section');
+  var elProducts    = document.getElementById('products-section');
+  var elProgress    = document.getElementById('progress');
 
-  var intro       = document.getElementById('intro');
-  var quiz        = document.getElementById('quiz');
-  var result      = document.getElementById('result');
-  var progress    = document.getElementById('progress');
-  var progressText = document.getElementById('progress-text');
-  var progressPct  = document.getElementById('progress-pct');
-  var progressTrack = document.getElementById('progress-track');
-  var progressFill  = document.getElementById('progress-fill');
-  var card         = document.getElementById('question-card');
-  var questionTag  = document.getElementById('question-tag');
-  var questionTitle = document.getElementById('question-title');
-  var optionsList  = document.getElementById('options');
-  var nextBtn      = document.getElementById('next-btn');
-  var startBtn     = document.getElementById('start-btn');
-  var restartBtn   = document.getElementById('restart-btn');
-  var resultTitle   = document.getElementById('result-title');
-  var resultSubtitle = document.getElementById('result-subtitle');
+  var elProgressText  = document.getElementById('progress-text');
+  var elProgressPct   = document.getElementById('progress-pct');
+  var elProgressTrack = document.getElementById('progress-track');
+  var elProgressFill  = document.getElementById('progress-fill');
 
-  var current = 0;
-  var answers = [];
+  var elCard          = document.getElementById('question-card');
+  var elQuestionTag   = document.getElementById('question-tag');
+  var elQuestionTitle = document.getElementById('question-title');
+  var elOptions       = document.getElementById('options');
 
+  var elResultTitle = document.getElementById('result-title');
+  var elResultBody  = document.getElementById('result-body');
+
+  var elVslPoster   = document.getElementById('vsl-poster');
+  var elVslPlayBtn  = document.getElementById('vsl-play-btn');
+  var elVslIframe   = document.getElementById('vsl-iframe');
+  var elVslPostCta  = document.getElementById('vsl-post-cta');
+  var elVslSkip     = document.getElementById('vsl-skip');
+
+  /* ─────────────────────────────────────────
+     ESTADO DO QUIZ
+     ───────────────────────────────────────── */
+  var current    = 0;
+  var answers    = [];
+  var advancing  = false;  // trava para impedir duplo-clique durante animação
+
+  /* ─────────────────────────────────────────
+     PROGRESSÃO
+     ───────────────────────────────────────── */
   function updateProgress() {
     var step = current + 1;
     var pct  = Math.round((step / QUESTIONS.length) * 100);
-    progressText.textContent = 'Pergunta ' + step + ' de ' + QUESTIONS.length;
-    if (progressPct) progressPct.textContent = pct + '%';
-    progressTrack.setAttribute('aria-valuenow', String(step));
-    progressFill.style.width = pct + '%';
+    elProgressText.textContent = 'Pergunta ' + step + ' de ' + QUESTIONS.length;
+    if (elProgressPct) elProgressPct.textContent = pct + '%';
+    elProgressTrack.setAttribute('aria-valuenow', String(step));
+    elProgressFill.style.width = pct + '%';
   }
+
+  /* ─────────────────────────────────────────
+     RENDERIZAR PERGUNTA
+     ───────────────────────────────────────── */
+  var LETTERS = ['A', 'B', 'C', 'D'];
 
   function renderQuestion() {
     var q = QUESTIONS[current];
-    questionTag.textContent = q.tag + ' · ' + (current + 1) + '/' + QUESTIONS.length;
-    questionTitle.textContent = q.title;
-    nextBtn.hidden = true;
-    nextBtn.textContent = current === QUESTIONS.length - 1 ? 'Ver Meu Resultado' : 'Próxima Pergunta';
-    optionsList.innerHTML = '';
+    elQuestionTag.textContent   = q.tag + ' · ' + (current + 1) + '/' + QUESTIONS.length;
+    elQuestionTitle.textContent = q.title;
+    elOptions.innerHTML = '';
+    advancing = false;
 
     q.options.forEach(function (text, i) {
-      var li = document.createElement('li');
+      var li  = document.createElement('li');
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option';
-      btn.innerHTML = '<span class="option__letter">' + LETTERS[i] + '</span><span>' + text + '</span>';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', 'false');
+      btn.innerHTML =
+        '<span class="option__letter" aria-hidden="true">' + LETTERS[i] + '</span>' +
+        '<span>' + text + '</span>';
+
       btn.addEventListener('click', function () {
-        selectOption(btn, i);
+        onOptionClick(btn, i);
       });
+
       li.appendChild(btn);
-      optionsList.appendChild(li);
+      elOptions.appendChild(li);
     });
 
     updateProgress();
   }
 
-  function selectOption(btn, index) {
-    answers[current] = index + 1;
-    var selected = optionsList.querySelector('.option.selected');
-    if (selected) selected.classList.remove('selected');
-    btn.classList.add('selected');
+  /* ─────────────────────────────────────────
+     CLIQUE NA OPÇÃO → AUTO-AVANÇO
+     ───────────────────────────────────────── */
+  function onOptionClick(btn, index) {
+    if (advancing) return;
 
-    if (nextBtn.hidden) {
-      setTimeout(function () {
-        nextBtn.hidden = false;
-      }, 500);
-    }
+    answers[current] = index + 1;
+
+    // Destaca visualmente a opção selecionada
+    elOptions.querySelectorAll('.option').forEach(function (o) {
+      o.classList.remove('selected');
+      o.setAttribute('aria-checked', 'false');
+    });
+    btn.classList.add('selected');
+    btn.setAttribute('aria-checked', 'true');
+
+    advancing = true;
+
+    // Aguarda 600ms para o usuário ver a seleção, depois avança
+    setTimeout(function () {
+      if (current < QUESTIONS.length - 1) {
+        slideToNext();
+      } else {
+        finishQuiz();
+      }
+    }, 600);
   }
 
+  /* ─────────────────────────────────────────
+     TRANSIÇÃO ENTRE PERGUNTAS (slide)
+     ───────────────────────────────────────── */
+  var SLIDE_MS = 420;
+
   function slideToNext() {
-    card.classList.add('slide-out');
+    elCard.classList.add('slide-out');
 
     setTimeout(function () {
       current++;
       renderQuestion();
-      card.classList.remove('slide-out');
-      card.classList.add('slide-in');
 
-      // força o reflow para a posição inicial valer antes da transição de entrada
-      void card.offsetWidth;
-      card.classList.remove('slide-in');
+      elCard.classList.remove('slide-out');
+      elCard.classList.add('slide-in');
+
+      // Força reflow para a posição inicial existir antes da transição de entrada
+      void elCard.offsetWidth;
+      elCard.classList.remove('slide-in');
     }, SLIDE_MS);
   }
 
-  function painScore() {
-    // perguntas 3 a 7 (índices 2 a 6) medem o nível de dor
+  /* ─────────────────────────────────────────
+     CALCULAR SCORE DE DOR (perguntas 3–7)
+     ───────────────────────────────────────── */
+  function calcPainScore() {
     var score = 0;
-    for (var i = 2; i <= 6; i++) score += answers[i];
+    for (var i = 2; i <= 6; i++) {
+      score += (answers[i] || 1);
+    }
     return score;
   }
 
-  function showResult() {
-    var score = painScore();
-    var tier = RESULTS[0];
+  /* ─────────────────────────────────────────
+     FINALIZAR QUIZ → MOSTRAR RESULTADO
+     ───────────────────────────────────────── */
+  function finishQuiz() {
+    var score = calcPainScore();
+    var tier  = RESULTS[RESULTS.length - 1];
     for (var i = 0; i < RESULTS.length; i++) {
-      if (score <= RESULTS[i].max) {
+      if (score <= RESULTS[i].maxScore) {
         tier = RESULTS[i];
         break;
       }
     }
 
-    resultTitle.textContent = tier.title;
-    resultSubtitle.textContent = tier.subtitle;
+    elResultTitle.textContent = tier.title;
+    elResultBody.textContent  = tier.body;
 
-    card.classList.add('slide-out');
+    elCard.classList.add('slide-out');
+
     setTimeout(function () {
-      quiz.hidden = true;
-      progress.hidden = true;
-      result.hidden = false;
-      result.classList.add('is-visible');
-      window.scrollTo(0, 0);
+      elProgress.hidden = true;
+      elQuiz.hidden     = true;
+      elResult.hidden   = false;
+      elResult.classList.add('is-visible');
+      scrollTop();
     }, SLIDE_MS);
   }
 
-  startBtn.addEventListener('click', function () {
-    intro.hidden = true;
-    progress.hidden = false;
-    quiz.hidden = false;
+  /* ─────────────────────────────────────────
+     BOTÃO "SAIBA MAIS" → MOSTRAR VSL
+     ───────────────────────────────────────── */
+  function showVsl() {
+    elResult.hidden  = true;
+    elVsl.hidden     = false;
+    elVsl.classList.add('is-visible');
+    scrollTop();
+
+    // Timer de pular (40 segundos)
+    setTimeout(function () {
+      if (elVslSkip && !elVslPostCta.hidden === false) {
+        elVslSkip.hidden = false;
+      }
+    }, 40000);
+  }
+
+  /* ─────────────────────────────────────────
+     YOUTUBE IFRAME API
+     Detecta quando o vídeo termina para exibir o CTA
+     ───────────────────────────────────────── */
+  var ytPlayer = null;
+
+  // Chamada global pelo script da API do YouTube
+  window.onYouTubeIframeAPIReady = function () {
+    ytPlayer = new YT.Player('vsl-iframe', {
+      events: {
+        onStateChange: function (event) {
+          // YT.PlayerState.ENDED === 0
+          if (event.data === 0) {
+            revealPostVslCta();
+          }
+        }
+      }
+    });
+  };
+
+  function loadYouTubeApi() {
+    var tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+
+  function revealPostVslCta() {
+    elVslSkip.hidden    = true;
+    elVslPostCta.hidden = false;
+    elVslPostCta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* ─────────────────────────────────────────
+     PLAY DA VSL
+     ───────────────────────────────────────── */
+  function activateVsl() {
+    var src = elVslIframe.getAttribute('data-src');
+    elVslIframe.src = src;
+    elVslIframe.style.display = 'block';
+    elVslPoster.style.display = 'none';
+  }
+
+  /* ─────────────────────────────────────────
+     MOSTRAR PRODUTOS
+     ───────────────────────────────────────── */
+  function showProducts() {
+    elVsl.hidden          = true;
+    elProducts.hidden     = false;
+    elProducts.classList.add('is-visible');
+    scrollTop();
+  }
+
+  /* ─────────────────────────────────────────
+     UTILITÁRIOS
+     ───────────────────────────────────────── */
+  function scrollTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetQuiz() {
+    window.location.reload();
+  }
+
+  /* ─────────────────────────────────────────
+     EVENT LISTENERS
+     ───────────────────────────────────────── */
+  document.getElementById('start-btn').addEventListener('click', function () {
+    elIntro.hidden    = false;
+    elProgress.hidden = false;
+    elQuiz.hidden     = false;
+    elIntro.hidden    = true;
     current = 0;
     answers = [];
     renderQuestion();
 
-    card.classList.add('slide-in');
-    void card.offsetWidth;
-    card.classList.remove('slide-in');
-    window.scrollTo({ top: 0 });
+    // Slide de entrada na primeira pergunta
+    elCard.classList.add('slide-in');
+    void elCard.offsetWidth;
+    elCard.classList.remove('slide-in');
+    scrollTop();
   });
 
-  nextBtn.addEventListener('click', function () {
-    if (current === QUESTIONS.length - 1) {
-      showResult();
-    } else {
-      slideToNext();
-    }
+  document.getElementById('saiba-mais-btn').addEventListener('click', function () {
+    loadYouTubeApi();
+    showVsl();
   });
 
-  restartBtn.addEventListener('click', function () {
-    window.location.reload();
+  elVslPlayBtn.addEventListener('click', function () {
+    activateVsl();
   });
+
+  document.getElementById('ver-livros-btn').addEventListener('click', showProducts);
+
+  document.getElementById('skip-btn').addEventListener('click', revealPostVslCta);
+
+  document.getElementById('restart-btn-result').addEventListener('click', resetQuiz);
+  document.getElementById('restart-btn-products').addEventListener('click', resetQuiz);
+
 })();
