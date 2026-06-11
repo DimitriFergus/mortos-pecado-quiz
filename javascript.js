@@ -1,20 +1,3 @@
-// Tela de carregamento: 5 segundos antes de exibir a intro
-(function () {
-  var loader = document.getElementById('loader');
-  var fill   = document.getElementById('loader-fill');
-  if (!loader || !fill) return;
-
-  // Duplo rAF garante que a transicao CSS esteja ativa antes de mudar width
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { fill.style.width = '100%'; });
-  });
-
-  setTimeout(function () {
-    loader.classList.add('loader--done');
-    setTimeout(function () { loader.style.display = 'none'; }, 650);
-  }, 5000);
-})();
-
 (function () {
   'use strict';
 
@@ -248,6 +231,35 @@
     return score;
   }
 
+  /* TELA DE CARREGAMENTO DO RESULTADO (5 segundos) */
+  function showResultLoader(callback) {
+    var loader = document.getElementById('loader');
+    var fill   = document.getElementById('loader-fill');
+    if (!loader || !fill) { callback(); return; }
+
+    fill.style.transition = 'none';
+    fill.style.width = '0%';
+    loader.classList.remove('loader--done');
+    loader.removeAttribute('hidden');
+    scrollTop();
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        fill.style.transition = 'width 5s linear';
+        fill.style.width = '100%';
+      });
+    });
+
+    setTimeout(function () {
+      loader.classList.add('loader--done');
+      setTimeout(function () {
+        loader.setAttribute('hidden', '');
+        loader.classList.remove('loader--done');
+        callback();
+      }, 650);
+    }, 5000);
+  }
+
   /* FINALIZAR QUIZ */
   function finishQuiz() {
     var score = calcPainScore();
@@ -267,9 +279,12 @@
     setTimeout(function () {
       elProgress.hidden = true;
       elQuiz.hidden     = true;
-      elResult.hidden   = false;
-      elResult.classList.add('is-visible');
-      scrollTop();
+
+      showResultLoader(function () {
+        elResult.hidden = false;
+        elResult.classList.add('is-visible');
+        scrollTop();
+      });
     }, SLIDE_MS);
   }
 
