@@ -178,6 +178,7 @@
     });
 
     updateProgress();
+    updateQuizCross(current, false);
   }
 
   /* CLIQUE NA OPCAO — AUTO-AVANCO */
@@ -192,6 +193,9 @@
     });
     btn.classList.add('selected');
     btn.setAttribute('aria-checked', 'true');
+
+    var isLastQuestion = (current === QUESTIONS.length - 1);
+    updateQuizCross(current + 1, isLastQuestion);
 
     advancing = true;
 
@@ -220,6 +224,43 @@
       void elCard.offsetWidth;
       elCard.classList.remove('slide-in');
     }, SLIDE_MS);
+  }
+
+  /* CRUZ DE PROGRESSO — cinza → dourada conforme as respostas */
+  function updateQuizCross(answeredCount, isFinale) {
+    var crossEl = document.getElementById('quiz-cross');
+    if (!crossEl) return;
+
+    var progress = answeredCount / QUESTIONS.length; // 0 a 1
+
+    // Cor: cinza #9090a0 → dourado #c9a848
+    var r = Math.round(144 + (201 - 144) * progress);
+    var g = Math.round(144 + (168 - 144) * progress);
+    var b = Math.round(160 + (72  - 160) * progress);
+
+    // Tamanho: 36px → 60px
+    var size = Math.round(36 + (60 - 36) * progress);
+
+    var svgEl = crossEl.querySelector('svg');
+    var lines = crossEl.querySelectorAll('.cross-line');
+
+    svgEl.style.width  = size + 'px';
+    svgEl.style.height = size + 'px';
+    lines.forEach(function (l) {
+      l.style.stroke = 'rgb(' + r + ',' + g + ',' + b + ')';
+    });
+
+    if (isFinale) {
+      svgEl.style.filter = '';
+      crossEl.classList.add('quiz-cross--finale');
+    } else {
+      var blur  = Math.round(progress * 16);
+      var alpha = (0.15 + progress * 0.65).toFixed(2);
+      svgEl.style.filter = blur > 0
+        ? 'drop-shadow(0 0 ' + blur + 'px rgba(201,168,72,' + alpha + '))'
+        : '';
+      crossEl.classList.remove('quiz-cross--finale');
+    }
   }
 
   /* CALCULAR SCORE DE DOR (perguntas 3 a 7) */

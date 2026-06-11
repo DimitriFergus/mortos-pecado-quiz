@@ -582,6 +582,47 @@ img {
   color: var(--navy);
 }
 
+/* Cruz de progresso do quiz */
+.quiz-cross {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 18px;
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  min-height: 80px;
+}
+
+.quiz-cross svg {
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+  transition:
+    width  0.55s var(--ease),
+    height 0.55s var(--ease),
+    filter 0.55s ease;
+}
+
+.cross-line {
+  stroke: #9090a0;
+  transition: stroke 0.55s ease;
+}
+
+.quiz-cross--finale svg {
+  animation: cross-finale 1.8s var(--ease) both;
+}
+
+@keyframes cross-finale {
+  0%   { transform: scale(1);    filter: drop-shadow(0 0 12px rgba(201,168,72,0.7)); }
+  12%  { transform: scale(1.14) rotate(-9deg);  filter: drop-shadow(0 0 22px rgba(201,168,72,0.9)); }
+  26%  { transform: scale(1.16) rotate(9deg);   filter: drop-shadow(0 0 28px rgba(201,168,72,1));   }
+  40%  { transform: scale(1.2)  rotate(-7deg);  filter: drop-shadow(0 0 34px rgba(201,168,72,1));   }
+  54%  { transform: scale(1.2)  rotate(7deg);   filter: drop-shadow(0 0 38px rgba(201,168,72,1));   }
+  68%  { transform: scale(1.18) rotate(-4deg);  filter: drop-shadow(0 0 32px rgba(201,168,72,0.95));}
+  82%  { transform: scale(1.15) rotate(2deg);   filter: drop-shadow(0 0 26px rgba(201,168,72,0.9)); }
+  100% { transform: scale(1.1)  rotate(0deg);   filter: drop-shadow(0 0 20px rgba(201,168,72,0.8)); }
+}
+
 @keyframes fadeIn {
   to { opacity: 1; }
 }
